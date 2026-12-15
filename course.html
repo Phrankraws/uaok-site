@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>UAOK AI Builder Course | Build websites and business apps with AI</title>
+<meta name="description" content="A plain-English course for beginners: build real websites and business apps with AI, put them online, and offer them to people who need them. 151 pages, 54 step-by-step pictures, 85+ prompts, 30-day plan. $97 instant PDF." />
+<meta property="og:title" content="UAOK AI Builder Course" />
+<meta property="og:description" content="From your first click to your first client. No coding experience needed. $97 instant PDF." />
+<meta property="og:image" content="https://uaok.org/course-media/flier-square.jpg" />
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..500&family=Hanken+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0A1622;--ink-2:#14233A;--gold:#C49A47;--gold-2:#E7CB83;
+  --paper:#FBF8F1;--paper-2:#F0EADB;--text:#14202E;--text-soft:#566079;--cream:#F0EADB;--cream-mute:rgba(240,234,219,.72);
+  --line-d:rgba(240,234,219,.15);--line-l:rgba(10,22,34,.12);--blue:#2F45E0;
+  --serif:"Fraunces",Georgia,serif;--sans:"Hanken Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--maxw:1140px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--paper);color:var(--text);line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.012em}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:.6em}
+.eyebrow::before{content:"";width:24px;height:1px;background:var(--gold);opacity:.7}
+.eyebrow.center{justify-content:center}.eyebrow.center::before{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;font-weight:700;font-size:1rem;padding:1em 1.6em;border-radius:5px;transition:.25s cubic-bezier(.2,.7,.3,1);border:0;cursor:pointer;font-family:var(--sans)}
+.btn--gold{background:var(--gold);color:var(--ink)}.btn--gold:hover{background:var(--gold-2);transform:translateY(-2px)}
+.btn--ghost{border:1px solid var(--line-d);color:var(--cream);background:transparent}.btn--ghost:hover{border-color:var(--gold);color:var(--gold-2)}
+.btn--dark{background:var(--ink);color:var(--cream)}.btn--dark:hover{background:var(--ink-2);transform:translateY(-2px)}
+.btn small{font-weight:500;opacity:.75}
+
+header{position:sticky;top:0;z-index:50;background:rgba(10,22,34,.93);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-d);color:var(--cream)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px}
+.brand{display:flex;align-items:center;gap:.7rem;min-width:0}
+.brand img{height:36px;width:auto}
+.brand .bt{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+.brand .bt b{font-family:var(--serif);font-size:1.08rem;font-weight:500;white-space:nowrap}
+.brand .bt span{font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-mute);margin-top:3px}
+.nav-r{display:flex;align-items:center;gap:18px;flex:none}
+.nav-r a{font-size:.85rem;font-weight:600;color:var(--cream-mute)}
+.nav-r a:hover{color:var(--gold-2)}
+.nav-r a.buy{color:var(--ink);background:var(--gold);padding:.5em .95em;border-radius:3px}
+@media(max-width:760px){.nav-r a.hide{display:none}}
+
+.hero{position:relative;color:var(--cream);overflow:hidden;background:var(--ink)}
+.hero::before{content:"";position:absolute;right:-220px;top:-260px;width:760px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(196,154,71,.22),rgba(196,154,71,0) 65%)}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center;padding:84px 20px}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:600;margin:16px 0 0;color:#fff}
+.hero h1 em{font-weight:300;color:var(--gold-2)}
+.hero .sub{color:var(--cream);opacity:.9;font-size:1.18rem;margin:20px 0 0;max-width:48ch;font-family:var(--serif)}
+.buy-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero .note{margin-top:14px;font-size:.88rem;color:var(--cream-mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{border:1px solid rgba(196,154,71,.55);border-radius:30px;padding:.28em .9em;font-size:.8rem;color:var(--gold-2)}
+.cover{justify-self:center;max-width:380px;width:100%;border-radius:6px;box-shadow:0 40px 80px -20px rgba(0,0,0,.75);transform:rotate(2deg)}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;padding:56px 20px;gap:36px}.cover{max-width:270px;order:-1}}
+
+section.band{padding:84px 0}
+.band.paper2{background:var(--paper-2)}
+.band.ink{background:var(--ink);color:var(--cream)}
+.sec-head{max-width:64ch}.sec-head.center{margin:0 auto;text-align:center}
+.sec-head h2{font-size:clamp(1.9rem,3.8vw,2.8rem);margin-top:14px;font-weight:400}
+.lead{font-size:1.1rem;color:var(--text-soft);margin-top:14px}
+.band.ink .lead{color:var(--cream-mute)}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.fact{background:#fff;border:1px solid var(--line-l);border-radius:10px;padding:24px 18px;text-align:center}
+.fact b{display:block;font-family:var(--serif);font-size:2.3rem;color:var(--gold);font-weight:600;line-height:1}
+.fact span{font-size:.9rem;color:var(--text-soft);display:block;margin-top:8px}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,1fr)}}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line-l);border-radius:12px;padding:28px 26px}
+.card h3{font-size:1.45rem;margin-bottom:14px}
+.list{list-style:none}
+.list li{position:relative;padding:.55em 0 .55em 1.9em;border-top:1px solid var(--line-l);font-size:1rem}
+.list li:first-child{border-top:0}
+.list li::before{content:"";position:absolute;left:.15em;top:1.05em;width:.6em;height:.6em;border-radius:50%;background:var(--gold)}
+.list.do li::before{border-radius:2px;background:none;border:2px solid var(--gold);transform:rotate(45deg);width:.5em;height:.5em}
+.list b{color:var(--ink)}
+
+.parts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 28px;margin-top:44px}
+@media(max-width:760px){.parts{grid-template-columns:1fr}}
+.part{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line-d)}
+.part .n{font-family:var(--serif);font-size:2rem;color:var(--gold);font-weight:600;line-height:1;min-width:2.2rem}
+.part b{display:block;font-family:var(--serif);font-size:1.2rem;font-weight:500;color:#fff}
+.part span{font-size:.92rem;color:var(--cream-mute)}
+
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+@media(max-width:820px){.gallery{grid-template-columns:repeat(2,1fr)}}
+.gallery figure{background:#fff;border:1px solid var(--line-l);border-radius:10px;padding:10px;box-shadow:0 18px 40px -26px rgba(10,22,34,.5);cursor:zoom-in}
+.gallery img{border-radius:4px;aspect-ratio:8.5/11;object-fit:cover;object-position:top}
+.gallery figcaption{font-size:.86rem;color:var(--text-soft);padding:10px 4px 2px}
+.gallery figcaption b{color:var(--ink);display:block;font-size:.95rem}
+.zoom{position:fixed;inset:0;background:rgba(10,22,34,.92);display:none;align-items:center;justify-content:center;z-index:99;padding:20px;cursor:zoom-out}
+.zoom.on{display:flex}.zoom img{max-height:94vh;max-width:94vw;border-radius:6px}
+
+.need{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+@media(max-width:820px){.need{grid-template-columns:1fr}}
+.need .card h3{font-size:1.15rem;margin-bottom:6px}
+.need .card p{color:var(--text-soft);font-size:.95rem}
+
+.author{display:grid;grid-template-columns:160px 1fr 190px;gap:36px;align-items:center}
+.author .photo{width:160px;height:160px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+.author p{color:var(--cream-mute);margin-top:12px;font-family:var(--serif);font-size:1.08rem;font-style:italic}
+.qrbox{background:var(--cream);border-radius:12px;padding:14px;text-align:center;color:var(--ink);font-size:.82rem;font-weight:700}
+.qrbox img{width:100%;margin-bottom:8px}
+@media(max-width:860px){.author{grid-template-columns:1fr;text-align:center}.author .photo{margin:0 auto}.qrbox{max-width:200px;margin:0 auto}}
+
+.faq{max-width:780px;margin:40px auto 0}
+.faq details{background:#fff;border:1px solid var(--line-l);border-radius:10px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--gold);font-size:1.3rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--text-soft);margin-top:10px}
+
+.final{text-align:center}
+.final .price{font-family:var(--serif);font-size:4.4rem;font-weight:600;color:#fff;line-height:1;margin-top:18px}
+.final .price small{display:block;font-family:var(--sans);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-2);margin-top:10px;font-weight:700}
+.dm{margin-top:22px;color:var(--cream-mute);font-size:.98rem}
+.dm b{color:var(--gold-2)}
+.fine{max-width:760px;margin:34px auto 0;font-size:.8rem;color:var(--cream-mute);line-height:1.55}
+
+footer{background:#060e16;color:var(--cream);padding:40px 0 28px;font-size:.85rem}
+.fbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.fbar a{color:var(--cream-mute)}.fbar a:hover{color:var(--gold-2)}
+.flinks{display:flex;gap:18px;flex-wrap:wrap}
+.fbot{margin-top:22px;color:var(--cream-mute);font-size:.78rem}
+</style>
+<script defer src="https://mega-app-production-8fd8.up.railway.app/static/js/uaok-track.js" data-site="uaok.org"></script>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">
+      <img src="uaok-mark.png" alt="UAOK">
+      <span class="bt"><b>AI Builder Course</b><span>UAOK · Ultimate Advancement of Knowledge</span></span>
+    </a>
+    <nav class="nav-r">
+      <a href="#inside" class="hide">What's inside</a>
+      <a href="#pages" class="hide">See pages</a>
+      <a href="#faq" class="hide">FAQ</a>
+      <a href="https://buy.stripe.com/bJe8wP8xa4SR2Da2Ni1440z" class="buy">Get it · $97</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">New · Self-paced course</span>
+      <h1>AI Builder <em>Course</em></h1>
+      <p class="sub">Build real websites and business apps with AI, put them online, and offer them to people who need them. Starting from your very first click. No coding experience needed.</p>
+      <div class="buy-row">
+        <a class="btn btn--gold" href="https://buy.stripe.com/bJe8wP8xa4SR2Da2Ni1440z">Get the course <small>$97</small></a>
+        <a class="btn btn--ghost" href="#pages">See inside</a>
+      </div>
+      <p class="note">Instant PDF download after checkout · Your own copy, ready in seconds</p>
+      <div class="chips"><span class="chip">151 pages</span><span class="chip">54 step-by-step pictures</span><span class="chip">85+ prompts</span><span class="chip">30-day plan</span></div>
+    </div>
+    <img class="cover" src="course-media/cover.jpg" alt="UAOK AI Builder Course cover">
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow center">You don't have to be a programmer</span>
+      <h2>You have to be a good boss.</h2>
+      <p class="lead">AI can do the typing now. This course teaches you the thinking: how to tell AI exactly what you want, check its work, and turn it into something real that people pay for.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>151</b><span>pages, in plain English</span></div>
+      <div class="fact"><b>104</b><span>short lessons, in order</span></div>
+      <div class="fact"><b>54</b><span>pictures showing what to click</span></div>
+      <div class="fact"><b>85+</b><span>copy-and-paste prompts</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper2" id="inside">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">What's inside</span>
+      <h2>Everything you need, and nothing you don't.</h2>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>What you get</h3>
+        <ul class="list">
+          <li><b>A 151-page step-by-step guide</b>, written so a teenager can follow it</li>
+          <li><b>54 screenshots and pictures</b> with numbered markers showing exactly what to click</li>
+          <li><b>85+ copy-and-paste prompts</b> that tell AI exactly what to do</li>
+          <li><b>A 30-day plan</b>: about an hour a day</li>
+          <li><b>A link to every tool</b>, a plain-English glossary, and a fix-it guide for when you get stuck</li>
+          <li><b>Real lessons from real apps</b>, and a certificate when you finish</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>When you finish, you'll be able to</h3>
+        <ul class="list do">
+          <li>Use AI like a pro and <b>run several AI helpers at once</b> from one command center</li>
+          <li><b>Build a website</b> that looks great on phones</li>
+          <li><b>Build a business app</b>: a website plus a customer system with contacts, leads, and a dashboard</li>
+          <li><b>Put it online</b> with your own web address, email, and <b>payments</b></li>
+          <li>Set up an <b>AI helper you text</b> from your phone</li>
+          <li><b>Price, pitch, and deliver</b> your work to local businesses</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band ink">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Ten parts · one path</span>
+      <h2 style="color:#fff">From right-clicking to your first client.</h2>
+      <p class="lead">Every part builds on the one before it. Every lesson has the same parts: steps, a ready-made prompt, what to watch out for, and a checklist so you know you're done.</p>
+    </div>
+    <div class="parts">
+      <div class="part"><span class="n">1</span><div><b>Your Computer Is Your Workshop</b><span>Mac basics, shortcuts, screenshots, voice typing, staying organized</span></div></div>
+      <div class="part"><span class="n">2</span><div><b>Talking to AI</b><span>How to give AI a job it can do well, every time</span></div></div>
+      <div class="part"><span class="n">3</span><div><b>Claude Code: Your Builder</b><span>The Terminal, your command center, and steering AI safely</span></div></div>
+      <div class="part"><span class="n">4</span><div><b>Your First Website</b><span>Build it, change it, make it great on phones, back it up</span></div></div>
+      <div class="part"><span class="n">5</span><div><b>Keys, Connections &amp; Automations</b><span>How apps talk to each other, and keeping your keys safe</span></div></div>
+      <div class="part"><span class="n">6</span><div><b>Build Your Business App</b><span>Website + customer system: contacts, leads, dashboard</span></div></div>
+      <div class="part"><span class="n">7</span><div><b>Put It Online</b><span>Your own web address, a real database, email, payments</span></div></div>
+      <div class="part"><span class="n">8</span><div><b>An AI Helper on Your Phone</b><span>Text your AI, get a morning brief, connect email and calendar</span></div></div>
+      <div class="part"><span class="n">9</span><div><b>Sell What You Build</b><span>Your offer, your price, your first conversations, keeping clients</span></div></div>
+      <div class="part"><span class="n">10</span><div><b>Stay Safe</b><span>Passwords, keys, spending limits, protecting customer data</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pages">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow center">See inside</span>
+      <h2>Made for visual learners.</h2>
+      <p class="lead">Real pages from the course. Tap any page to see it bigger.</p>
+    </div>
+    <div class="gallery">
+      <figure><img src="course-media/contents.jpg" alt="Course contents page" loading="lazy"><figcaption><b>Ten parts, one path</b>Go in order. Every part builds on the last.</figcaption></figure>
+      <figure><img src="course-media/cmux.jpg" alt="Command center lesson page" loading="lazy"><figcaption><b>Your command center</b>Run several projects at once and see your site next to the AI.</figcaption></figure>
+      <figure><img src="course-media/claude-code.jpg" alt="Claude Code lesson page" loading="lazy"><figcaption><b>Real screens, numbered</b>See exactly what Claude Code shows you, and what to press.</figcaption></figure>
+      <figure><img src="course-media/crm.jpg" alt="Business app lesson page" loading="lazy"><figcaption><b>Build a business app</b>Contacts, leads, and a dashboard with real numbers.</figcaption></figure>
+      <figure><img src="course-media/domain.jpg" alt="Web address lesson page" loading="lazy"><figcaption><b>Put it online</b>Step by step to your own web address.</figcaption></figure>
+      <figure><img src="course-media/plan.jpg" alt="30-day plan page" loading="lazy"><figcaption><b>Your 30-day plan</b>About an hour a day. Check off each day.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band paper2">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow center">Who it's for</span>
+      <h2>Built for beginners. Useful for anyone.</h2>
+    </div>
+    <div class="need">
+      <div class="card"><h3>Young people</h3><p>Getting their first real, paid skill. Written simply enough to follow on your own.</p></div>
+      <div class="card"><h3>Career changers</h3><p>Adults who want a skill they can use right away, without going back to school.</p></div>
+      <div class="card"><h3>Small business owners</h3><p>Build your own website and tools instead of paying someone every time something changes.</p></div>
+    </div>
+    <p class="lead" style="text-align:center;margin-top:30px"><b style="color:var(--ink)">What you'll need:</b> a Mac (a Windows PC works for most of it) and a Claude plan (about $20/month). Everything else in the course is free or a few dollars a month, and the course shows you each one.</p>
+  </div>
+</section>
+
+<section class="band ink">
+  <div class="wrap author">
+    <img class="photo" src="book-media/author.jpg" alt="Frank L. Ross">
+    <div>
+      <span class="eyebrow">From the author</span>
+      <h2 style="font-size:clamp(1.7rem,3.4vw,2.4rem);margin-top:12px;color:#fff">Frank L. Ross</h2>
+      <p>"I am not a software engineer. I never went to school for computers. And in one year I built more working apps than I can count on two hands, using AI. If I can do it, you can do it. This course is everything I wish somebody had handed me on day one."</p>
+    </div>
+    <div class="qrbox"><img src="course-media/qr.png" alt="QR code to buy the course"><span>Scan to get the course</span></div>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow center">Questions</span>
+      <h2>Good to know.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>I've never coded. Is this really for me?</summary><p>Yes. Part 1 starts with right-clicking and keyboard shortcuts. Every technical word is explained in plain English, and there's a glossary in the back.</p></details>
+      <details><summary>How do I get the course after I pay?</summary><p>Right after checkout you'll see your download, and we email you a link too. Your copy is made just for you, with your email on each page. The link works 3 times in 48 hours, so save the file somewhere safe.</p></details>
+      <details><summary>Do I need a Mac?</summary><p>A Mac is best, since the course is written for one. Most of it also works on a Windows PC, and the course tells you where things are different.</p></details>
+      <details><summary>What else will I pay for?</summary><p>A Claude plan (about $20/month) to build with AI. Putting an app online costs about $5/month to start, and a web address is about $10–20 a year. Prices change, so the course links to each company's own pricing page.</p></details>
+      <details><summary>How long does it take?</summary><p>At about an hour a day, most people finish the first four parts in two weeks and have a live business app by the end of week four. Go at your own pace.</p></details>
+      <details><summary>Will this make me money?</summary><p>It teaches skills, not shortcuts. Part 9 shows how Frank finds clients and prices his work, but nobody honest can promise you income. Results depend on your effort, your market, and more.</p></details>
+      <details><summary>Can I share my copy?</summary><p>Please don't. Each copy is licensed to the person who bought it. Want it for a group, class, or program? Email info@uaok.org.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band ink">
+  <div class="wrap final">
+    <span class="eyebrow center">Start today</span>
+    <h2 style="font-size:clamp(2rem,4.4vw,3.2rem);color:#fff;margin-top:14px">From your first click to your first client.</h2>
+    <div class="price">$97<small>One-time · Instant PDF download</small></div>
+    <div class="buy-row" style="justify-content:center"><a class="btn btn--gold" href="https://buy.stripe.com/bJe8wP8xa4SR2Da2Ni1440z">Get the course now</a></div>
+    <p class="dm">On Instagram? Comment or DM <b>BUILDER</b> to <b>@phrankraws</b> and we'll send you the link.</p>
+    <p class="fine">Results vary. This course teaches skills. It does not guarantee income, clients, or business results. What you get out of it depends on your effort, market, and circumstances. Tool prices are estimates and may change. Claude is a product of Anthropic; this course is not sponsored by any company it mentions.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbar">
+      <span>UAOK AI Builder Course · by Frank L. Ross</span>
+      <div class="flinks">
+        <a href="https://buy.stripe.com/bJe8wP8xa4SR2Da2Ni1440z">Get the course</a>
+        <a href="mailto:info@uaok.org">info@uaok.org</a>
+        <a href="/">UAOK.org</a>
+      </div>
+    </div>
+    <div class="fbot">© 2026 UAOK. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="zoom" id="zoom"><img alt=""></div>
+<script>
+const z = document.getElementById("zoom"), zi = z.querySelector("img");
+document.querySelectorAll(".gallery figure").forEach(f => f.addEventListener("click", () => { zi.src = f.querySelector("img").src; z.classList.add("on"); }));
+z.addEventListener("click", () => z.classList.remove("on"));
+document.addEventListener("keydown", e => { if (e.key === "Escape") z.classList.remove("on"); });
+</script>
+</body>
+</html>

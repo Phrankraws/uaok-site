@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frank Ross · UAOK</title>
+<meta name="description" content="Frank Ross, Executive Director of UAOK. Tap to hear me, save my contact, or put my hologram in your room.">
+<meta property="og:title" content="Frank Ross · UAOK">
+<meta property="og:description" content="Tap to meet my hologram and save my contact.">
+<meta property="og:image" content="https://uaok.org/frank-media/frank.jpg">
+<meta name="theme-color" content="#020807">
+<link rel="icon" href="/favicon.png">
+<style>
+  :root { --mint:#5fffc8; --mint2:#2de0a6; --gold:#ffc83d; --bg:#020807; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; background:var(--bg); color:#e8fff7; font-family:-apple-system,"Helvetica Neue",Arial,sans-serif; overflow:hidden; -webkit-user-select:none; user-select:none; }
+  #app { position:relative; height:100%; height:100dvh; display:flex; flex-direction:column; align-items:center; max-width:520px; margin:0 auto; }
+  header { text-align:center; padding:max(14px, env(safe-area-inset-top)) 16px 0; z-index:5; }
+  header h1 { margin:0; font-size:26px; letter-spacing:1px; color:#fff; text-shadow:0 0 14px rgba(95,255,200,.55); }
+  header p { margin:3px 0 0; font-size:13px; color:var(--mint); letter-spacing:2px; text-transform:uppercase; }
+  #stage { position:relative; flex:1; width:100%; min-height:0; }
+  #holo { position:absolute; left:50%; bottom:7%; transform:translateX(-50%); height:86%; aspect-ratio:9/16; filter:drop-shadow(0 0 5px rgba(95,255,200,.75)) drop-shadow(0 0 16px rgba(45,224,166,.35)); }
+  .beam { position:absolute; left:50%; bottom:6%; transform:translateX(-50%); width:62%; height:88%; background:linear-gradient(to top, rgba(95,255,200,.22), rgba(95,255,200,.05) 60%, transparent); clip-path:polygon(38% 100%, 62% 100%, 100% 0, 0 0); pointer-events:none; animation:beam 4s ease-in-out infinite; }
+  @keyframes beam { 50% { opacity:.65; } }
+  .disc { position:absolute; left:50%; bottom:3%; transform:translateX(-50%); width:46%; aspect-ratio:4/1; border-radius:50%; background:radial-gradient(ellipse at center, rgba(95,255,200,.9) 0%, rgba(45,224,166,.45) 35%, rgba(20,80,60,.35) 60%, transparent 72%); box-shadow:0 0 30px rgba(95,255,200,.5); }
+  .disc::after { content:""; position:absolute; inset:18% 14%; border-radius:50%; border:2px solid rgba(190,255,235,.8); }
+  #dust { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .scan { position:absolute; inset:0; pointer-events:none; background:repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 3px, rgba(0,0,0,.18) 3px 4px); mix-blend-mode:multiply; }
+  .social { position:absolute; width:46px; height:46px; border-radius:50%; display:grid; place-items:center; background:rgba(4,30,24,.75); border:1.5px solid var(--mint); box-shadow:0 0 14px rgba(95,255,200,.55); color:var(--mint); text-decoration:none; opacity:0; z-index:4; }
+  .social svg { width:22px; height:22px; fill:currentColor; }
+  .social.up { animation:rise 1.1s cubic-bezier(.2,.8,.2,1) forwards, bob 3.2s ease-in-out 1.1s infinite; }
+  @keyframes rise { from { opacity:0; transform:translate(var(--fx), 240px) scale(.3); } to { opacity:1; transform:translate(0,0) scale(1); } }
+  @keyframes bob { 0%,100% { opacity:1; transform:translateY(0); } 50% { opacity:1; transform:translateY(-7px); } }
+  .controls { width:100%; padding:6px 16px max(14px, env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:9px; z-index:5; }
+  button, .btn { font:inherit; border:0; border-radius:14px; padding:13px 16px; font-size:16px; font-weight:800; cursor:pointer; width:100%; display:flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; }
+  #hear { background:rgba(95,255,200,.12); color:var(--mint); border:1.5px solid var(--mint); box-shadow:0 0 16px rgba(95,255,200,.25) inset; }
+  #hear.playing { background:var(--mint); color:#02140e; }
+  #save { background:var(--gold); color:#1c1400; box-shadow:0 0 0 rgba(255,200,61,0); transition:box-shadow .3s, transform .3s; }
+  #save.glow { animation:glow 0.9s ease-in-out 4; }
+  @keyframes glow { 50% { box-shadow:0 0 28px 8px rgba(255,200,61,.85); transform:scale(1.04); } }
+  .row { display:flex; gap:9px; }
+  .row > * { flex:1; }
+  #arBtn { background:#0c2a22; color:#d9fff2; border:1px solid rgba(95,255,200,.35); font-size:14px; }
+  .qs { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+  .q { font-size:12.5px; font-weight:700; padding:9px 8px; border-radius:11px; background:rgba(95,255,200,.07); color:#c9fff0; border:1px solid rgba(95,255,200,.3); }
+  .q.on { background:var(--mint); color:#02140e; box-shadow:0 0 16px rgba(95,255,200,.7); }
+  /* AR mode */
+  #ar { position:fixed; inset:0; z-index:50; display:none; background:#000; touch-action:none; }
+  #ar.show { display:block; }
+  #cam { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #arHolo { position:absolute; left:50%; top:52%; height:58%; aspect-ratio:9/16; transform:translate(-50%,-50%); touch-action:none; filter:drop-shadow(0 0 6px rgba(95,255,200,.8)); }
+  #arHolo canvas { width:100%; height:100%; }
+  #arHolo .mini-disc { position:absolute; left:50%; bottom:-3%; width:70%; aspect-ratio:4/1; transform:translateX(-50%); border-radius:50%; background:radial-gradient(ellipse, rgba(95,255,200,.85), rgba(45,224,166,.3) 45%, transparent 70%); }
+  .arTop { position:absolute; top:max(12px, env(safe-area-inset-top)); left:12px; right:12px; display:flex; justify-content:space-between; gap:8px; z-index:3; }
+  .arTop button { width:auto; padding:10px 14px; font-size:14px; background:rgba(0,0,0,.55); color:#fff; border:1px solid rgba(255,255,255,.3); }
+  #lock.locked { background:var(--mint); color:#02140e; }
+  .arBottom { position:absolute; left:12px; right:12px; bottom:max(14px, env(safe-area-inset-bottom)); z-index:3; display:flex; flex-direction:column; gap:8px; }
+  .arBottom .q { background:rgba(0,0,0,.55); }
+  .sizer { display:flex; align-items:center; gap:10px; color:#fff; font-size:13px; background:rgba(0,0,0,.55); padding:8px 12px; border-radius:12px; }
+  .sizer input { flex:1; accent-color:var(--mint); }
+  #hint { pointer-events:none; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; font-size:15px; color:#fff; background:rgba(0,0,0,.6); padding:14px 18px; border-radius:14px; display:none; z-index:4; max-width:80%; }
+  .foot { font-size:10.5px; color:#5c8f80; text-align:center; margin-top:2px; }
+  .foot a { color:#7fd9bd; }
+  #loading { position:absolute; inset:0; display:grid; place-items:center; color:var(--mint); font-size:13px; letter-spacing:3px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>FRANK ROSS</h1>
+    <p>Executive Director · UAOK</p>
+  </header>
+
+  <div id="stage">
+    <div class="beam"></div>
+    <div class="disc"></div>
+    <canvas id="dust"></canvas>
+    <div id="loading">PROJECTING…</div>
+    <canvas id="holo" aria-label="Hologram of Frank Ross"></canvas>
+    <div class="scan"></div>
+    <!-- floating socials: positions set in JS -->
+    <a class="social" data-pos="l1" href="https://www.linkedin.com/in/frank-ross-68b8772a" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9.75h4V21H3zM9.75 9.75h3.8v1.54h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.3-1.93 2.65V21h-4z"/></svg></a>
+    <a class="social" data-pos="r1" href="https://uaok.org" target="_blank" rel="noopener" aria-label="Website"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.93 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14a8.2 8.2 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A8 8 0 0 1 5.07 16zM8.02 8H5.07a8 8 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.02 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14a16.5 16.5 0 0 0 0-4h3.38a8.2 8.2 0 0 1 0 4z"/></svg></a>
+    <a class="social" data-pos="l2" href="https://www.instagram.com/phrankraws" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.9a4.9 4.9 0 1 0 0 9.8 4.9 4.9 0 0 0 0-9.8zm0 8.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zm5.1-9.4a1.15 1.15 0 1 0 0 2.3 1.15 1.15 0 0 0 0-2.3z"/></svg></a>
+    <a class="social" data-pos="l3" href="mailto:info@uaok.org" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5-8-5V6l8 5 8-5z"/></svg></a>
+    <a class="social" data-pos="r2" href="sms:+15107069034" aria-label="Text or call"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>
+  </div>
+
+  <div class="controls">
+    <button id="hear">▶ Tap to hear me</button>
+    <div class="qs" id="qs"></div>
+    <div class="row">
+      <a id="save" class="btn" href="/frank-media/frank-ross.vcf" download="Frank-Ross.vcf">＋ Save Contact</a>
+    </div>
+    <button id="arBtn">📍 Put me anywhere</button>
+    <div class="foot">UAOK · a nonprofit putting young people to work · <a href="https://uaok.org">uaok.org</a></div>
+  </div>
+</div>
+
+<!-- AR mode -->
+<div id="ar">
+  <video id="cam" playsinline muted autoplay></video>
+  <div id="arHolo"><div class="mini-disc"></div><canvas id="arCanvas"></canvas></div>
+  <div class="arTop">
+    <button id="exitAr">✕ Exit</button>
+    <button id="lock">🔓 Lock me here</button>
+  </div>
+  <div id="hint">Drag me anywhere.<br>Use the slider to size me.</div>
+  <div class="arBottom">
+    <div class="qs" id="arQs"></div>
+    <div class="sizer"><span>Size</span><input id="size" type="range" min="20" max="95" value="58"></div>
+  </div>
+</div>
+
+<!-- source videos (hidden; drawn as a hologram) -->
+<div style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none">
+  <video id="v-idle" src="/frank-media/idle.mp4" muted loop playsinline autoplay preload="auto"></video>
+  <video id="v-greet" src="/frank-media/greet.mp4" playsinline preload="auto"></video>
+  <video id="v-q1" src="/frank-media/q1.mp4" playsinline preload="metadata"></video>
+  <video id="v-q2" src="/frank-media/q2.mp4" playsinline preload="metadata"></video>
+  <video id="v-q3" src="/frank-media/q3.mp4" playsinline preload="metadata"></video>
+  <video id="v-q4" src="/frank-media/q4.mp4" playsinline preload="metadata"></video>
+</div>
+
+<script>
+(() => {
+  // ---- settings ----
+  const SAVE_AT = 12.1;          // second in the greeting when "Tap Save Contact" is said (button glows)
+  const QUESTIONS = [
+    ['q1', 'What does UAOK do?'],
+    ['q2', 'What can you build for me?'],
+    ['q3', 'What does it cost?'],
+    ['q4', 'How do I get started?'],
+  ];
+  const MINT = [95, 255, 200];
+
+  const $ = (id) => document.getElementById(id);
+  const vids = { idle: $('v-idle'), greet: $('v-greet') };
+  QUESTIONS.forEach(([k]) => vids[k] = $('v-' + k));
+  let active = 'idle';
+  let glowed = false;
+
+  // ---- hologram renderer: video frame -> green key -> glowing mint dots ----
+  const SW = 162, SH = 288, CELL = 3;
+  const lum = new Float32Array(SW * SH);
+  const sample = document.createElement('canvas'); sample.width = SW; sample.height = SH;
+  const sctx = sample.getContext('2d', { willReadFrequently: true });
+  const targets = [$('holo'), $('arCanvas')];
+  targets.forEach(c => { c.width = SW * CELL; c.height = SH * CELL; });
+  const tctx = targets.map(c => c.getContext('2d'));
+  const out = tctx[0].createImageData(SW * CELL, SH * CELL);
+  let ready = false;
+
+  function render(t) {
+    const v = vids[active];
+    if (v.readyState >= 2) {
+      if (!ready) { ready = true; $('loading').style.display = 'none'; }
+      sctx.drawImage(v, 0, 0, SW, SH);
+      const px = sctx.getImageData(0, 0, SW, SH).data;
+      const o = out.data; o.fill(0);
+      const W = SW * CELL;
+      const sweep = ((t / 22) % (SH + 40)) - 20;          // bright band moving up the body
+      const flick = Math.random() < 0.04 ? 0.55 : 1;      // occasional flicker
+      // pass 1: key out the green and get brightness per pixel
+      for (let i = 0, p = 0; p < SW * SH; p++, i += 4) {
+        const r = px[i], g = px[i + 1], b = px[i + 2];
+        lum[p] = (g > 70 && g - Math.max(r, b) > 38) ? -1 : (0.3 * r + 0.59 * g + 0.11 * b) / 255;
+      }
+      // pass 2: dots, brighter on edges (outline) and boosted contrast
+      for (let y = 0; y < SH; y++) {
+        const band = Math.max(0, 1 - Math.abs(y - (SH - sweep)) / 10) * 0.6;
+        const rowDim = (y % 2) ? 0.8 : 1;
+        for (let x = 0; x < SW; x++) {
+          const p = y * SW + x, l = lum[p];
+          if (l < 0) continue;
+          const lr = x + 1 < SW ? lum[p + 1] : l, ld = y + 1 < SH ? lum[p + SW] : l;
+          const edge = (lr < 0 || ld < 0) ? 0.55 : Math.min(0.7, (Math.abs(l - lr) + Math.abs(l - ld)) * 2.2);
+          let k = (0.1 + 1.5 * Math.pow(l, 1.5) + edge * 0.5 + band) * rowDim * flick;
+          if (k > 1) k = 1;
+          const cx = x * CELL + 1, cy = y * CELL + 1;
+          put(o, (cy * W + cx) * 4, k, 255);
+          const n = k * 0.35;
+          put(o, ((cy - 1) * W + cx) * 4, n, 180); put(o, ((cy + 1) * W + cx) * 4, n, 180);
+          put(o, (cy * W + cx - 1) * 4, n, 180);   put(o, (cy * W + cx + 1) * 4, n, 180);
+        }
+      }
+      tctx[0].putImageData(out, 0, 0);
+      if ($('ar').classList.contains('show')) tctx[1].putImageData(out, 0, 0);
+      if (active === 'greet' && !glowed && v.currentTime >= SAVE_AT) { glowed = true; $('save').classList.add('glow'); }
+    }
+    dust(t);
+    requestAnimationFrame(render);
+  }
+  // color ramp: dark teal -> mint -> near white, so faces keep their shading
+  const RAMP = Array.from({ length: 256 }, (_, i) => {
+    const k = i / 255;
+    if (k < 0.6) { const f = k / 0.6; return [10 + 85 * f, 70 + 185 * f, 55 + 145 * f]; }
+    const f = (k - 0.6) / 0.4; return [95 + 145 * f, 255, 200 + 50 * f];
+  });
+  function put(o, j, k, a) {
+    const c = RAMP[Math.max(0, Math.min(255, (k * 255) | 0))];
+    o[j] = c[0]; o[j + 1] = c[1]; o[j + 2] = c[2]; o[j + 3] = a * Math.min(1, 0.35 + k);
+  }
+
+  // ---- floating dust ----
+  const dc = $('dust'), dctx = dc.getContext('2d');
+  let motes = [];
+  function sizeDust() { dc.width = dc.clientWidth * devicePixelRatio; dc.height = dc.clientHeight * devicePixelRatio; motes = Array.from({ length: 40 }, newMote); }
+  function newMote() { return { x: (0.3 + Math.random() * 0.4), y: 0.7 + Math.random() * 0.3, s: 0.4 + Math.random() * 1.1, v: 0.0006 + Math.random() * 0.0016, a: Math.random() }; }
+  function dust() {
+    dctx.clearRect(0, 0, dc.width, dc.height);
+    for (const m of motes) {
+      m.y -= m.v; m.x += (Math.random() - 0.5) * 0.0008;
+      if (m.y < 0.05) Object.assign(m, newMote(), { y: 0.95 });
+      dctx.fillStyle = `rgba(160,255,225,${0.25 + 0.5 * Math.abs(Math.sin(m.a += 0.02))})`;
+      dctx.beginPath(); dctx.arc(m.x * dc.width, m.y * dc.height, m.s * devicePixelRatio, 0, 7); dctx.fill();
+    }
+  }
+
+  // ---- socials float beside the hologram ----
+  function placeSocials() {
+    const st = $('stage').getBoundingClientRect(), h = $('holo').getBoundingClientRect();
+    const spots = { l1: [-1, 0.22], l2: [-1, 0.44], l3: [-1, 0.66], r1: [1, 0.30], r2: [1, 0.55] };
+    document.querySelectorAll('.social').forEach((a, i) => {
+      const [side, fy] = spots[a.dataset.pos];
+      const x = side < 0 ? h.left - st.left - 58 : h.right - st.left + 12;
+      a.style.left = Math.max(6, Math.min(st.width - 52, x)) + 'px';
+      a.style.top = (h.top - st.top + h.height * fy) + 'px';
+      a.style.setProperty('--fx', (side < 0 ? 40 : -40) + 'px');
+      a.style.animationDelay = (0.4 + i * 0.18) + 's, ' + (1.5 + i * 0.18) + 's';
+      a.classList.add('up');
+    });
+  }
+
+  // ---- playing clips ----
+  function stopTalk() {
+    ['greet', ...QUESTIONS.map(q => q[0])].forEach(k => { vids[k].pause(); });
+    document.querySelectorAll('.q').forEach(b => b.classList.remove('on'));
+    $('hear').classList.remove('playing'); $('hear').textContent = '▶ Tap to hear me';
+  }
+  function play(key) {
+    stopTalk();
+    const v = vids[key];
+    v.currentTime = 0; v.muted = false;
+    active = key;
+    if (key === 'greet') { glowed = false; $('save').classList.remove('glow'); $('hear').classList.add('playing'); $('hear').textContent = '■ Stop'; }
+    document.querySelectorAll(`.q[data-k="${key}"]`).forEach(b => b.classList.add('on'));
+    v.play().catch(() => { active = 'idle'; });
+    v.onended = () => { stopTalk(); active = 'idle'; vids.idle.play().catch(() => {}); };
+  }
+  $('hear').onclick = () => { if (active === 'greet') { stopTalk(); active = 'idle'; } else play('greet'); };
+  for (const box of [$('qs'), $('arQs')]) {
+    QUESTIONS.forEach(([k, label]) => {
+      const b = document.createElement('button'); b.className = 'q'; b.dataset.k = k; b.textContent = label;
+      b.onclick = () => { if (active === k) { stopTalk(); active = 'idle'; } else play(k); };
+      box.appendChild(b);
+    });
+  }
+
+  // ---- AR: camera behind, drag, size, lock ----
+  let stream = null, locked = false;
+  const ah = $('arHolo');
+  $('arBtn').onclick = async () => {
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+      $('cam').srcObject = stream;
+    } catch (e) { $('hint').innerHTML = 'Camera is off, so here I am on a dark stage.<br>Allow the camera to see me in your room.'; }
+    $('ar').classList.add('show'); $('hint').style.display = 'block';
+    setTimeout(() => $('hint').style.display = 'none', 3200);
+  };
+  $('exitAr').onclick = () => {
+    $('ar').classList.remove('show');
+    if (stream) stream.getTracks().forEach(t => t.stop()); stream = null;
+    locked = false; $('lock').classList.remove('locked'); $('lock').textContent = '🔓 Lock me here';
+    document.querySelector('.sizer').style.display = '';
+  };
+  $('lock').onclick = () => {
+    locked = !locked;
+    $('lock').classList.toggle('locked', locked);
+    $('lock').textContent = locked ? '🔒 Locked' : '🔓 Lock me here';
+    document.querySelector('.sizer').style.display = locked ? 'none' : '';
+  };
+  $('size').oninput = (e) => { ah.style.height = e.target.value + '%'; };
+  let drag = null;
+  ah.addEventListener('pointerdown', (e) => {
+    if (locked) return;
+    const r = ah.getBoundingClientRect();
+    drag = { dx: e.clientX - (r.left + r.width / 2), dy: e.clientY - (r.top + r.height / 2) };
+    ah.setPointerCapture(e.pointerId);
+  });
+  ah.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    ah.style.left = (e.clientX - drag.dx) + 'px';
+    ah.style.top = (e.clientY - drag.dy) + 'px';
+  });
+  ah.addEventListener('pointerup', () => drag = null);
+
+  // ---- start ----
+  function kick() { vids.idle.play().catch(() => {}); }
+  document.addEventListener('pointerdown', kick, { once: true });
+  window.addEventListener('resize', () => { sizeDust(); placeSocials(); });
+  window.addEventListener('load', () => { sizeDust(); kick(); setTimeout(placeSocials, 150); requestAnimationFrame(render); });
+})();
+</script>
+</body>
+</html>

@@ -341,9 +341,77 @@ dict(
  menu="BatMaine Kids Learning Game",
  card="Your child becomes a cartoon host in their own learning game: words, math, reading and money.",
 ),
+dict(
+ file="hologram.html", topic="hologram", brand=("Hologram", "Card"),
+ accent=("#0B7369", "#FFFFFF", "#5FFFC8", "#02140E"),
+ title="Hologram Business Card: You, as a Talking Hologram, on Their Phone",
+ desc="A business card that talks. People tap your card or scan your QR code, and you appear as a glowing hologram on their phone, greet them in your own voice, answer their questions, and save your contact with one tap. From Ultimate Advancement of Knowledge (UAOK), a nonprofit.",
+ label="Digital business card · Done for you",
+ h1="A business card that <em>talks back</em>.",
+ lede="People tap your card or scan your code, and you appear on their phone as a glowing hologram. You greet them in your own voice, answer their top questions, and one tap saves you to their contacts, with your photo.",
+ cta="Get my card",
+ live_demo=dict(url="/frank", what="That's our founder's real card. Open it on your phone, tap \"Tap to hear me\", try a question, and try \"Put me anywhere\"."),
+ demo=[("They tap or scan", "Your <b>NFC card</b> or <b>QR code</b> opens your page. No app to download"),
+       ("You appear", "A glowing <b>hologram of you</b> stands on a projector, with your LinkedIn, Instagram, email and phone floating beside you"),
+       ("You talk", "A <b>greeting in your voice</b>, then answers to <b>4 questions</b> people always ask you"),
+       ("They save you", "<b>Save Contact</b> adds you to their phone with your photo, title, links and number"),
+       ("Put me anywhere", "Their camera opens and they can <b>place you in their room</b>, size you and lock you there")],
+ ticker=["Realtors","Coaches","Speakers","Salespeople","Barbers + stylists","Pastors","Small business owners","Event networking"],
+ makes_label="What you get", makes_h="Everything on one tap",
+ makes=[("Your hologram","Made from one full-body photo. Your face, your outfit, in your brand colors."),
+        ("Your voice","Your own voice, recorded on your phone or cloned with your OK. A greeting plus 4 answers."),
+        ("Save Contact","One tap saves your name, photo, title, phone, email, website and social links."),
+        ("QR + tap card","QR codes for print and screens, plus optional NFC tap cards programmed to your page.")],
+ gallery=[("hologram-media/card-idle.jpg","A phone showing Frank Ross as a glowing green hologram with LinkedIn, Instagram, email, website and phone icons floating beside him","Your card when it opens","third"),
+          ("hologram-media/card-answer.jpg","The same card while the hologram answers the question What does it cost","Answering a question in his voice","third")],
+ gallery_h="A real card",
+ gallery_note="This is our founder's card. Yours gets your photo, your voice, your words and your colors.",
+ steps=[("Order and fill in one form","After you pay, you get a private link: your contact info, social links, a full-body photo, your voice choice and your OK to use them. About 10 minutes."),
+        ("We write your words","We write your greeting and answers in your style (or use yours). You approve every word before anything is made."),
+        ("We build your hologram","Your photo becomes a talking hologram, matched to your voice, with your icons and colors."),
+        ("Share it","You get your link, QR codes and tap-card steps. Hand out cards, put the QR on flyers, or text the link.")],
+ compare_label="Why a hologram card?", compare_cols=("A regular digital card", "Your hologram card"),
+ compare_h="Why not just a regular digital business card?",
+ compare_lede="Most digital cards are a list of links. Yours introduces you.",
+ compare=[("A page of links and a logo","You, greeting them in your own voice"),
+          ("They read about you","They hear you answer their questions"),
+          ("Easy to forget","People show it to friends"),
+          ("A monthly app subscription","One price, a year of hosting included, then $49 a year"),
+          ("You set it up yourself","We build it and set it up for you")],
+ tiers=[
+   dict(name="Greeting Card", price="$97", was="One time · includes 1 year of hosting", fit="A hologram of you that says hello.",
+        items=["Your hologram from one photo","A greeting in your voice (about 15 seconds)","Save Contact with your photo","Up to 6 floating social and contact icons","QR codes for print and screens"], btn="Order a Greeting Card"),
+   dict(name="Hologram Card", price="$197", was="Founding price, first 10 buyers · then $297 · includes 1 year of hosting", fit="The full talking card.", pick=True,
+        items=["Everything in Greeting Card","4 question buttons, answered in your voice","Put me anywhere: they place you in their room with their camera","We write your words, you approve them","Your brand colors","Small changes free for a year (phone, email, links)"], btn="Order my Hologram Card",
+        alt=("Hologram Card regular", "Founding spots gone? $297")),
+ ],
+ addon2=("nfc5", "Tap cards, 5 for $59.", "NFC cards programmed to open your hologram card, with your QR code on the back. Shipped to you.", "Get 5 tap cards"),
+ addon=("One tap card, $29.", "One NFC card programmed to your hologram card, QR on the back.", "Get 1 tap card"),
+ extra_note="Hosting after the first year is $49 a year. If you stop, your page turns into a simple contact page so your printed cards still work.",
+ no_monthly=True,
+ rules=[("Nothing happens without your OK.","You sign off on using your photo and voice, and approve every word before we make anything."),
+        ("Your photo and voice are yours.","We use them only for your card, and delete them whenever you ask."),
+        ("It's clearly marked as AI.","A small note says the presenter is AI-made, so nobody is misled."),
+        ("Your printed cards keep working.","Change your number or email any time; the link on your cards never changes."),
+        ("Licensed? We include it.","Realtors and other licensed pros get their license number and broker on the card.")],
+ faq=[("Do people need an app?","No. It opens in their phone's web browser from your tap card, QR code or a text."),
+      ("Whose voice is it?","Yours. Record your lines on your phone (most natural), or send a few minutes of talking and we clone your voice with your OK. A ready-made voice is also available."),
+      ("What photo do you need?","One full-body photo: head to toe, facing the camera, good light. Not wearing what you want on the card? Describe the outfit and we'll dress your hologram in it."),
+      ("How long does it take?","About a week after we have your form and photo, plus however long you take to approve the words."),
+      ("Can I change it later?","Phone, email, links and colors: free for the first year. Changing something you say in a video means re-recording that line, which is a small extra charge.")],
+ order_h="Ready to hand out a card people remember?",
+ hint="Hologram Card question: your name, what you do, and what you'd like people to see?",
+ menu="Hologram Business Card",
+ card="You as a talking hologram on their phone: your voice, your answers, Save Contact.",
+),
 ]
 
 LINKS = {
+ ("hologram.html","Greeting Card"):"https://buy.stripe.com/9B6cN528M70Z2DadrW1440C",
+ ("hologram.html","Hologram Card"):"https://buy.stripe.com/9B63cv4gU997gu00Fa1440A",
+ ("hologram.html","Hologram Card regular"):"https://buy.stripe.com/28E9ATeVy5WV7XubjO1440B",
+ ("hologram.html","nfc5"):"https://buy.stripe.com/fZu14n28M70ZdhO2Ni1440E",
+ ("hologram.html","addon"):"https://buy.stripe.com/9B64gzeVy4SR4LigE81440D",
  # Old Researcher links (page retired 2026-11-12): Fact Check 6oU00j00E9976Tq73y1440s, Quick Report 8x27sL28Mclj0v2gE814407,
  #   Deep Dive 5kQ7sLcNqgBz3He73y14408, Monthly Watch dRmdR9fZCgBz5Pm4Vq14409
  ("consultation.html","Starter"):"https://buy.stripe.com/9B68wP7t670ZfpW4Vq1440t",
@@ -399,6 +467,9 @@ def live_demo_html(p):
     if not d:
         return ""
     what = d.get("what", "A real website + CRM for a made-up business.")
+    if not d.get("user"):
+        return (f'\n      <a class="btn btn-rec btn-blink" href="{d["url"]}" target="_blank" rel="noopener">▶ Try the live demo</a>'
+                f'\n      <p class="fine">{esc(what)}</p>')
     return (f'\n      <a class="btn btn-rec btn-blink" href="{d["url"]}" target="_blank" rel="noopener">▶ Try the live demo</a>'
             f'\n      <p class="fine">{esc(what)} Log in with <b>{esc(d["user"])}</b> / '
             f'<b>{esc(d["password"])}</b>. Click anything; it resets every night.</p>')

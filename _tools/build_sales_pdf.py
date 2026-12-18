@@ -1,4 +1,4 @@
-"""Sales PDF for the 6 new BatMaine products. Reuses PAGES data from build_pages.py."""
+"""Sales PDF for the 6 UAOK products. Reuses PAGES data from build_pages.py."""
 import html, pathlib, sys
 import segno
 
@@ -22,13 +22,14 @@ def qr_svg(url, color):
     return b.getvalue().decode()
 
 SHORT = {
- "consultation.html": ("BatMaine Business Consultation", "A business plan you can follow", "New and growing business owners"),
- "avatar.html": ("BatMaineAvatar", "Social posts made and scheduled for you", "Businesses too busy to post"),
- "crm.html": ("BatMaineCRM", "Website + customer book in one", "Businesses with no real website yet"),
- "text-scheduling.html": ("BatMaine Text Scheduling", "Clients text a word and get booked", "Barbers, nail techs, salons"),
- "dj.html": ("BatMaine DJ App", "A DJ's own party app and website", "DJs who want more tips and bookings"),
- "kids-game.html": ("BatMaine Kids Learning Game", "Your child stars in their own game", "Parents of kids 3 to 8"),
+ "consultation.html": ("Business Consultation", "A business plan you can follow", "New and growing business owners"),
+ "avatar.html": ("Avatar Creations", "Social posts made and scheduled for you", "Businesses too busy to post"),
+ "crm.html": ("Business CRM", "Website + customer book in one", "Businesses with no real website yet"),
+ "text-scheduling.html": ("Text Scheduling", "Clients text a word and get booked", "Barbers, nail techs, salons"),
+ "dj.html": ("DJ App", "A DJ's own party app and website", "DJs who want more tips and bookings"),
+ "kids-game.html": ("Custom Kids Learning Game", "Your child stars in their own game", "Parents of kids 3 to 8"),
 }
+PAGES = [p for p in PAGES if p["file"] in SHORT]   # the sheet covers these 6 (not the hologram card)
 
 css = """
 @page{size:Letter;margin:0}
@@ -119,7 +120,7 @@ td .sw{display:inline-block;width:10px;height:10px;border-radius:3px;background:
 .mission{margin-top:18px;font-size:9pt;color:#566079}
 """
 
-parts = ['<!doctype html><html><head><meta charset="utf-8"><title>BatMaine Products</title>',
+parts = ['<!doctype html><html><head><meta charset="utf-8"><title>UAOK Products</title>',
          '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">',
          f'<style>{css}</style></head><body>']
 w = parts.append
@@ -198,8 +199,18 @@ for p in PAGES:
 w('</tbody></table>')
 w('<div class="how"><div><b>1. Pick</b>Scan a product\'s code or go to uaok.org → Intellectual Property.</div><div><b>2. Pay</b>Choose your plan and pay online by card. Monthly plans cancel any time.</div><div><b>3. We start</b>We reach out within 1 business day and set it all up with you.</div></div>')
 w(f'<div class="contact">{qr_svg("https://uaok.org/#contact", "#0D111C")}<div><h3>Questions first?</h3><p>Email <b>info@uaok.org</b> or send a message at <b>uaok.org</b>. Try the live CRM demo at uaok.org/crm, or ask about a free DJ App demo with your name on it.</p></div></div>')
-w('<p class="mission">BatMaine products are made by Ultimate Advancement of Knowledge (UAOK), a nonprofit that trains and employs young people. Every sale supports that work. Prices are starting prices and can change. Not affiliated with Anthropic or any of the services the products connect to.</p>')
+w('<p class="mission">These products are made by Ultimate Advancement of Knowledge (UAOK), a nonprofit that trains and employs young people. Every sale supports that work. Prices are starting prices and can change. Not affiliated with Anthropic or any of the services the products connect to.</p>')
 w('</section></body></html>')
 
-OUT.write_text("".join(parts))
+# product pages' words come from the website builder, which still says BatMaine; the sheet doesn't
+RENAME = [("BatMaine Kids Learning Game", "Custom Kids Learning Game"), ("BatMaine Business Consultation", "Business Consultation"),
+          ("BatMaine Text Scheduling", "Text Scheduling"), ("BatMaine DJ App", "DJ App"), ("BatMaineInfluencer", "Social Media Influencer"),
+          ("BatMaineAvatar", "Avatar Creations"), ("BatMaineCRM", "Business CRM"), ("BatMaineConsultant", "Business Consultation")]
+doc = "".join(parts)
+for old, new in RENAME:
+    doc = doc.replace(old, new)
+left = sorted({doc[i:i + 30] for i in range(len(doc)) if doc.startswith("BatMaine", i)})
+if left:
+    print("STILL SAYS BatMaine:", left)
+OUT.write_text(doc)
 print("wrote", OUT)
